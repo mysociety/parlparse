@@ -686883,6 +686883,8 @@
       "start_reason": "regional_election"
     },
     {
+      "end_date": "2026-12-01",
+      "end_reason": "whip_removed",
       "id": "uk.org.publicwhip/member/80909",
       "identifiers": [
         {
@@ -688773,6 +688775,15 @@
       "source": "https://www.bbc.co.uk/news/articles/cm87zn1vy28zo",
       "start_date": "2026-11-03",
       "start_reason": "changed_party"
+    },
+    {
+      "id": "uk.org.publicwhip/member/200058",
+      "on_behalf_of_id": "independent",
+      "person_id": "uk.org.publicwhip/person/25535",
+      "post_id": "uk.org.publicwhip/cons/10914",
+      "source": "https://www.bbc.co.uk/news/articles/c6vg2j8d8970o",
+      "start_date": "2026-12-02",
+      "start_reason": "whip_removed"
     }
   ],
   "organizations": [
