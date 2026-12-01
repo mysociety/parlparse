@@ -51240,6 +51240,13 @@
       "start_date": "2022-12-13"
     },
     {
+      "id": "uk.parliament.data/Member/3973/Committee/597/1",
+      "organization_id": "high-speed-rail-crewe--manchester-bill-select-committee-commons",
+      "person_id": "uk.org.publicwhip/person/24715",
+      "source": "datadotparl/committee",
+      "start_date": "2024-07-25"
+    },
+    {
       "end_date": "2023-01-17",
       "id": "uk.parliament.data/Member/3973/Committee/638",
       "organization_id": "seafarers-wages-bill-hl-committee",
@@ -58244,6 +58251,13 @@
       "start_date": "2022-12-13"
     },
     {
+      "id": "uk.parliament.data/Member/3957/Committee/597/1",
+      "organization_id": "high-speed-rail-crewe--manchester-bill-select-committee-commons",
+      "person_id": "uk.org.publicwhip/person/24814",
+      "source": "datadotparl/committee",
+      "start_date": "2024-07-25"
+    },
+    {
       "end_date": "2022-10-18",
       "id": "uk.parliament.data/Member/3957/Committee/611",
       "organization_id": "trade-australia-and-new-zealand-bill-committee",
@@ -59085,6 +59099,13 @@
       "person_id": "uk.org.publicwhip/person/24824",
       "source": "datadotparl/committee",
       "start_date": "2015-07-08"
+    },
+    {
+      "id": "uk.parliament.data/Member/4074/Committee/164",
+      "organization_id": "work-and-pensions-committee",
+      "person_id": "uk.org.publicwhip/person/24824",
+      "source": "datadotparl/committee",
+      "start_date": "2026-11-30"
     },
     {
       "end_date": "2013-06-12",
@@ -82404,6 +82425,13 @@
       "person_id": "uk.org.publicwhip/person/25308",
       "source": "datadotparl/committee",
       "start_date": "2024-10-28"
+    },
+    {
+      "id": "uk.parliament.data/Member/4480/Committee/202",
+      "organization_id": "backbench-business-committee",
+      "person_id": "uk.org.publicwhip/person/25308",
+      "source": "datadotparl/committee",
+      "start_date": "2026-11-30"
     },
     {
       "end_date": "2024-05-30",
@@ -110977,6 +111005,13 @@
       "start_date": "2023-09-05"
     },
     {
+      "id": "uk.parliament.data/Member/4818/Committee/365",
+      "organization_id": "business-innovation-science-and-trade-committee",
+      "person_id": "uk.org.publicwhip/person/25847",
+      "source": "datadotparl/committee",
+      "start_date": "2026-11-30"
+    },
+    {
       "end_date": "2021-09-26",
       "id": "uk.parliament.data/Member/4818/Committee/536",
       "organization_id": "health-and-care-bill-committee",
@@ -113340,6 +113375,7 @@
       "start_date": "2024-10-28"
     },
     {
+      "end_date": "2026-11-30",
       "id": "uk.parliament.data/Member/4759/Committee/164",
       "organization_id": "work-and-pensions-committee",
       "person_id": "uk.org.publicwhip/person/25878",
@@ -114347,6 +114383,13 @@
       "person_id": "uk.org.publicwhip/person/25888",
       "source": "datadotparl/committee",
       "start_date": "2023-02-06"
+    },
+    {
+      "id": "uk.parliament.data/Member/4747/Committee/597/1",
+      "organization_id": "high-speed-rail-crewe--manchester-bill-select-committee-commons",
+      "person_id": "uk.org.publicwhip/person/25888",
+      "source": "datadotparl/committee",
+      "start_date": "2024-07-25"
     },
     {
       "end_date": "2022-12-14",
@@ -117672,6 +117715,13 @@
       "person_id": "uk.org.publicwhip/person/25925",
       "source": "datadotparl/committee",
       "start_date": "2020-03-02"
+    },
+    {
+      "id": "uk.parliament.data/Member/4778/Committee/203",
+      "organization_id": "education-committee",
+      "person_id": "uk.org.publicwhip/person/25925",
+      "source": "datadotparl/committee",
+      "start_date": "2026-11-30"
     },
     {
       "end_date": "2022-01-05",
@@ -122687,6 +122737,13 @@
       "start_date": "2024-10-28"
     },
     {
+      "id": "uk.parliament.data/Member/5072/Committee/153",
+      "organization_id": "transport-committee",
+      "person_id": "uk.org.publicwhip/person/26347",
+      "source": "datadotparl/committee",
+      "start_date": "2026-11-30"
+    },
+    {
       "end_date": "2024-10-31",
       "id": "uk.parliament.data/Member/5072/Committee/742",
       "organization_id": "terrorism-protection-of-premises-bill-committee",
@@ -123626,6 +123683,7 @@
       "start_date": "2024-09-18"
     },
     {
+      "end_date": "2026-11-30",
       "id": "uk.parliament.data/Member/5144/Committee/327",
       "organization_id": "public-administration-and-constitutional-affairs-committee",
       "person_id": "uk.org.publicwhip/person/26373",
@@ -126530,6 +126588,7 @@
       "start_date": "2024-10-21"
     },
     {
+      "end_date": "2026-11-30",
       "id": "uk.parliament.data/Member/5297/Committee/203",
       "organization_id": "education-committee",
       "person_id": "uk.org.publicwhip/person/26466",
@@ -127107,6 +127166,13 @@
       "role": "The Parliamentary Under-Secretary of State for Justice",
       "source": "datadotparl/governmentpost",
       "start_date": "2025-09-07"
+    },
+    {
+      "id": "uk.parliament.data/Member/5074/Committee/327",
+      "organization_id": "public-administration-and-constitutional-affairs-committee",
+      "person_id": "uk.org.publicwhip/person/26487",
+      "source": "datadotparl/committee",
+      "start_date": "2026-11-30"
     },
     {
       "id": "uk.parliament.data/Member/5074/Committee/826",
@@ -130710,6 +130776,7 @@
       "start_date": "2025-05-13"
     },
     {
+      "end_date": "2026-11-30",
       "id": "uk.parliament.data/Member/5285/Committee/153",
       "organization_id": "transport-committee",
       "person_id": "uk.org.publicwhip/person/26588",
@@ -131953,6 +132020,7 @@
       "start_date": "2024-10-21"
     },
     {
+      "end_date": "2026-11-27",
       "id": "uk.parliament.data/Member/5347/OppositionPost/10",
       "organization_id": "house-of-commons",
       "person_id": "uk.org.publicwhip/person/26628",
@@ -132112,6 +132180,7 @@
       "start_date": "2026-10-21"
     },
     {
+      "end_date": "2026-11-30",
       "id": "uk.parliament.data/Member/5358/Committee/365",
       "organization_id": "business-innovation-science-and-trade-committee",
       "person_id": "uk.org.publicwhip/person/26634",
@@ -135327,7 +135396,6 @@
     {
       "classification": "committee",
       "description": "The Select Committee on the High Speed Rail (Crewe \u2013 Manchester) Bill was set up to oversee the Bill\u2019s petitioning period.\nThe Committee provides individuals and bodies directly and specially affected by the Bill with the opportunity to object to the Bill\u2019s specific provisions and to seek its amendment.",
-      "dissolution_date": "2024-05-30",
       "extra": {},
       "founding_date": "2022-12-13",
       "id": "high-speed-rail-crewe--manchester-bill-select-committee-commons",
