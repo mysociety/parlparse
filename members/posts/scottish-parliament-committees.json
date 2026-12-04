@@ -2523,6 +2523,13 @@
       "start_date": "2023-06-14"
     },
     {
+      "id": "parliament.scot/Committee/339/Member/3751",
+      "organization_id": "scottish-parliament-committee-339",
+      "person_id": "uk.org.publicwhip/person/25074",
+      "role": "Member",
+      "source": "https://data.parliament.scot/api/personcommitteeroles/json"
+    },
+    {
       "id": "parliament.scot/Committee/340/Member/3751",
       "organization_id": "scottish-parliament-committee-340",
       "person_id": "uk.org.publicwhip/person/25074",
@@ -2873,6 +2880,13 @@
       "start_date": "2023-03-28"
     },
     {
+      "id": "parliament.scot/Committee/331/Member/20951",
+      "organization_id": "scottish-parliament-committee-331",
+      "person_id": "uk.org.publicwhip/person/25268",
+      "role": "Member",
+      "source": "https://data.parliament.scot/api/personcommitteeroles/json"
+    },
+    {
       "id": "parliament.scot/Committee/338/Member/20951",
       "organization_id": "scottish-parliament-committee-338",
       "person_id": "uk.org.publicwhip/person/25268",
@@ -2880,6 +2894,7 @@
       "source": "https://data.parliament.scot/api/personcommitteeroles/json"
     },
     {
+      "end_date": "2026-12-03",
       "id": "parliament.scot/Committee/339/Member/20951",
       "organization_id": "scottish-parliament-committee-339",
       "person_id": "uk.org.publicwhip/person/25268",
@@ -2969,6 +2984,7 @@
       "source": "https://data.parliament.scot/api/personcommitteeroles/json"
     },
     {
+      "end_date": "2026-12-03",
       "id": "parliament.scot/Committee/331/Member/20977",
       "organization_id": "scottish-parliament-committee-331",
       "person_id": "uk.org.publicwhip/person/25307",
@@ -4009,8 +4025,16 @@
       "source": "https://data.parliament.scot/api/personcommitteeroles/json"
     },
     {
+      "end_date": "2026-12-03",
       "id": "parliament.scot/Committee/335/Member/16197",
       "organization_id": "scottish-parliament-committee-335",
+      "person_id": "uk.org.publicwhip/person/26011",
+      "role": "Member",
+      "source": "https://data.parliament.scot/api/personcommitteeroles/json"
+    },
+    {
+      "id": "parliament.scot/Committee/337/Member/16197",
+      "organization_id": "scottish-parliament-committee-337",
       "person_id": "uk.org.publicwhip/person/26011",
       "role": "Member",
       "source": "https://data.parliament.scot/api/personcommitteeroles/json"
@@ -4041,6 +4065,7 @@
       "start_date": "2021-08-31"
     },
     {
+      "end_date": "2026-12-03",
       "id": "parliament.scot/Committee/337/Member/16191",
       "organization_id": "scottish-parliament-committee-337",
       "person_id": "uk.org.publicwhip/person/26013",
@@ -4207,7 +4232,7 @@
       "id": "parliament.scot/Committee/335/Member/20959",
       "organization_id": "scottish-parliament-committee-335",
       "person_id": "uk.org.publicwhip/person/26805",
-      "role": "Substitute Member",
+      "role": "Member",
       "source": "https://data.parliament.scot/api/personcommitteeroles/json"
     },
     {
@@ -4356,6 +4381,13 @@
       "organization_id": "scottish-parliament-committee-334",
       "person_id": "uk.org.publicwhip/person/26817",
       "role": "Deputy Convener",
+      "source": "https://data.parliament.scot/api/personcommitteeroles/json"
+    },
+    {
+      "id": "parliament.scot/Committee/335/Member/20962",
+      "organization_id": "scottish-parliament-committee-335",
+      "person_id": "uk.org.publicwhip/person/26817",
+      "role": "Substitute Member",
       "source": "https://data.parliament.scot/api/personcommitteeroles/json"
     },
     {

@@ -21739,11 +21739,20 @@
       "start_date": "2025-03-05"
     },
     {
+      "end_date": "2026-10-20",
       "id": "uk.parliament.data/Member/1171/Committee/841",
       "organization_id": "liaison-subcommittee-on-core-tasks-of-select-committees",
       "person_id": "uk.org.publicwhip/person/11360",
       "source": "datadotparl/committee",
       "start_date": "2026-06-23"
+    },
+    {
+      "id": "uk.parliament.data/Member/1171/Committee/841/1",
+      "organization_id": "liaison-subcommittee-on-core-tasks-of-select-committees",
+      "person_id": "uk.org.publicwhip/person/11360",
+      "role": "Chair",
+      "source": "datadotparl/committee",
+      "start_date": "2026-10-20"
     },
     {
       "end_date": "2010-10-08",
