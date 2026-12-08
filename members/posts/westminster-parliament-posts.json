@@ -52097,6 +52097,7 @@
       "start_date": "2010-07-26"
     },
     {
+      "end_date": "2026-12-07",
       "id": "uk.parliament.data/Member/4108/Committee/126",
       "organization_id": "procedure-committee",
       "person_id": "uk.org.publicwhip/person/24729",
@@ -90426,6 +90427,13 @@
       "person_id": "uk.org.publicwhip/person/25396",
       "source": "datadotparl/committee",
       "start_date": "2015-07-13"
+    },
+    {
+      "id": "uk.parliament.data/Member/4362/Committee/126/1",
+      "organization_id": "procedure-committee",
+      "person_id": "uk.org.publicwhip/person/25396",
+      "source": "datadotparl/committee",
+      "start_date": "2026-12-07"
     },
     {
       "end_date": "2021-11-02",
