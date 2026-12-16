@@ -107115,6 +107115,13 @@
       "start_date": "2026-11-26"
     },
     {
+      "id": "uk.parliament.data/Member/4032/Committee/98",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/24864",
+      "organization_id": "international-development-committee",
+      "start_date": "2026-12-14"
+    },
+    {
       "id": "uk.parliament.data/Member/4032/GovernmentPost/1204",
       "source": "datadotparl/governmentpost",
       "role": "Parliamentary Under-Secretary of State (Department for Digital, Culture, Media and Sport)",
@@ -162679,7 +162686,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/25906",
       "organization_id": "international-development-committee",
-      "start_date": "2026-06-29"
+      "start_date": "2026-06-29",
+      "end_date": "2026-12-14"
     },
     {
       "id": "uk.parliament.data/Member/4805/OppositionPost/10",
@@ -171424,7 +171432,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26398",
       "organization_id": "national-security-strategy-joint-committee",
-      "start_date": "2024-11-13"
+      "start_date": "2024-11-13",
+      "end_date": "2026-12-14"
     },
     {
       "id": "uk.parliament.data/Member/5219/Committee/24",
@@ -178079,6 +178088,13 @@
       "person_id": "uk.org.publicwhip/person/26592",
       "organization_id": "national-policy-statement-for-data-centres-committee",
       "start_date": "2026-11-11"
+    },
+    {
+      "id": "uk.parliament.data/Member/5288/Committee/111",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/26593",
+      "organization_id": "national-security-strategy-joint-committee",
+      "start_date": "2026-12-14"
     },
     {
       "id": "uk.parliament.data/Member/5288/Committee/120",

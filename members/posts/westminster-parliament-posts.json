@@ -61912,6 +61912,13 @@
       "start_date": "2026-11-26"
     },
     {
+      "id": "uk.parliament.data/Member/4032/Committee/98",
+      "organization_id": "international-development-committee",
+      "person_id": "uk.org.publicwhip/person/24864",
+      "source": "datadotparl/committee",
+      "start_date": "2026-12-14"
+    },
+    {
       "end_date": "2023-02-07",
       "id": "uk.parliament.data/Member/4032/GovernmentPost/1204",
       "organization_id": "house-of-commons",
@@ -116135,6 +116142,7 @@
       "start_date": "2026-10-14"
     },
     {
+      "end_date": "2026-12-14",
       "id": "uk.parliament.data/Member/4805/Committee/98",
       "organization_id": "international-development-committee",
       "person_id": "uk.org.publicwhip/person/25906",
@@ -124559,6 +124567,7 @@
       "start_date": "2024-10-21"
     },
     {
+      "end_date": "2026-12-14",
       "id": "uk.parliament.data/Member/5219/Committee/111",
       "organization_id": "national-security-strategy-joint-committee",
       "person_id": "uk.org.publicwhip/person/26398",
@@ -130994,6 +131003,13 @@
       "person_id": "uk.org.publicwhip/person/26592",
       "source": "datadotparl/committee",
       "start_date": "2026-11-11"
+    },
+    {
+      "id": "uk.parliament.data/Member/5288/Committee/111",
+      "organization_id": "national-security-strategy-joint-committee",
+      "person_id": "uk.org.publicwhip/person/26593",
+      "source": "datadotparl/committee",
+      "start_date": "2026-12-14"
     },
     {
       "end_date": "2025-11-13",
