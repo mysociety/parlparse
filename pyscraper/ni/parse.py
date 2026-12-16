@@ -93,7 +93,7 @@ class ParseDayJSON(ParseDayParserBase):
                 print("WARNING: Empty line: %s" % line)
             elif line["ComponentType"] == "Document Title":
                 assert re.match(
-                    "(?i)(Plenary|PLE), %s/%s/%s$"
+                    "(?i)(Plenar?y|PLE), %s/%s/%s$"
                     % (self.date[8:10], self.date[5:7], self.date[0:4]),
                     text,
                 ), text
