@@ -77,6 +77,7 @@ def convert_xml_to_twfy(file_path: Path, output_dir: Path, verbose: bool = False
     timestamp = ""
 
     # remove [Draft] from title
+    title = re.sub(r"\s*\[Last updated \d\d:\d\d\]", "", title).strip()
     title = re.sub(
         r"(\[Draft\])?( Business until \d\d:\d\d\.?)?( \d\d:\d\d\.?)?", "", title
     ).strip()
