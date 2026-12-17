@@ -46842,7 +46842,24 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/11360",
       "organization_id": "liaison-subcommittee-on-core-tasks-of-select-committees",
-      "start_date": "2026-06-23"
+      "start_date": "2026-06-23",
+      "end_date": "2026-10-20"
+    },
+    {
+      "id": "uk.parliament.data/Member/1171/Committee/841/1",
+      "source": "datadotparl/committee",
+      "role": "Chair",
+      "person_id": "uk.org.publicwhip/person/11360",
+      "organization_id": "liaison-subcommittee-on-core-tasks-of-select-committees",
+      "start_date": "2026-10-20"
+    },
+    {
+      "id": "uk.parliament.data/Member/1171/Committee/841/2",
+      "source": "datadotparl/committee",
+      "role": "Chair",
+      "person_id": "uk.org.publicwhip/person/11360",
+      "organization_id": "liaison-subcommittee-on-core-tasks-of-select-committees",
+      "start_date": "2026-10-20"
     },
     {
       "id": "uk.parliament.data/Member/1171/GovernmentPost/162",
@@ -96184,6 +96201,13 @@
       "end_date": "2024-05-30"
     },
     {
+      "id": "uk.parliament.data/Member/3973/Committee/597/1",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/24715",
+      "organization_id": "high-speed-rail-crewe--manchester-bill-select-committee-commons",
+      "start_date": "2024-07-25"
+    },
+    {
       "id": "uk.parliament.data/Member/3973/Committee/638",
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/24715",
@@ -97038,7 +97062,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/24729",
       "organization_id": "procedure-committee",
-      "start_date": "2025-06-30"
+      "start_date": "2025-06-30",
+      "end_date": "2026-12-07"
     },
     {
       "id": "uk.parliament.data/Member/4108/GovernmentPost/1257",
@@ -103349,6 +103374,13 @@
       "end_date": "2024-05-30"
     },
     {
+      "id": "uk.parliament.data/Member/3957/Committee/597/1",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/24814",
+      "organization_id": "high-speed-rail-crewe--manchester-bill-select-committee-commons",
+      "start_date": "2024-07-25"
+    },
+    {
       "id": "uk.parliament.data/Member/3957/Committee/611",
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/24814",
@@ -104216,6 +104248,13 @@
       "organization_id": "treasury-committee",
       "start_date": "2010-07-12",
       "end_date": "2015-03-30"
+    },
+    {
+      "id": "uk.parliament.data/Member/4074/Committee/164",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/24824",
+      "organization_id": "work-and-pensions-committee",
+      "start_date": "2026-11-30"
     },
     {
       "id": "uk.parliament.data/Member/4074/Committee/284",
@@ -107074,6 +107113,13 @@
       "person_id": "uk.org.publicwhip/person/24864",
       "organization_id": "visitor-levy-england-bill-committee",
       "start_date": "2026-11-26"
+    },
+    {
+      "id": "uk.parliament.data/Member/4032/Committee/98",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/24864",
+      "organization_id": "international-development-committee",
+      "start_date": "2026-12-14"
     },
     {
       "id": "uk.parliament.data/Member/4032/GovernmentPost/1204",
@@ -128267,6 +128313,13 @@
       "start_date": "2024-10-28"
     },
     {
+      "id": "uk.parliament.data/Member/4480/Committee/202",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/25308",
+      "organization_id": "backbench-business-committee",
+      "start_date": "2026-11-30"
+    },
+    {
       "id": "uk.parliament.data/Member/4480/Committee/328",
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/25308",
@@ -136354,6 +136407,13 @@
       "organization_id": "procedure-committee",
       "start_date": "2015-07-13",
       "end_date": "2016-11-21"
+    },
+    {
+      "id": "uk.parliament.data/Member/4362/Committee/126/1",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/25396",
+      "organization_id": "procedure-committee",
+      "start_date": "2026-12-07"
     },
     {
       "id": "uk.parliament.data/Member/4362/Committee/536",
@@ -157377,6 +157437,13 @@
       "end_date": "2024-05-30"
     },
     {
+      "id": "uk.parliament.data/Member/4818/Committee/365",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/25847",
+      "organization_id": "business-innovation-science-and-trade-committee",
+      "start_date": "2026-11-30"
+    },
+    {
       "id": "uk.parliament.data/Member/4818/Committee/536",
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/25847",
@@ -159809,7 +159876,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/25878",
       "organization_id": "work-and-pensions-committee",
-      "start_date": "2025-10-21"
+      "start_date": "2025-10-21",
+      "end_date": "2026-11-30"
     },
     {
       "id": "uk.parliament.data/Member/4759/Committee/381",
@@ -160828,6 +160896,13 @@
       "organization_id": "high-speed-rail-crewe--manchester-bill-select-committee-commons",
       "start_date": "2023-02-06",
       "end_date": "2024-05-30"
+    },
+    {
+      "id": "uk.parliament.data/Member/4747/Committee/597/1",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/25888",
+      "organization_id": "high-speed-rail-crewe--manchester-bill-select-committee-commons",
+      "start_date": "2024-07-25"
     },
     {
       "id": "uk.parliament.data/Member/4747/Committee/633",
@@ -162611,7 +162686,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/25906",
       "organization_id": "international-development-committee",
-      "start_date": "2026-06-29"
+      "start_date": "2026-06-29",
+      "end_date": "2026-12-14"
     },
     {
       "id": "uk.parliament.data/Member/4805/OppositionPost/10",
@@ -164206,6 +164282,13 @@
       "end_date": "2024-05-30"
     },
     {
+      "id": "uk.parliament.data/Member/4778/Committee/203",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/25925",
+      "organization_id": "education-committee",
+      "start_date": "2026-11-30"
+    },
+    {
       "id": "uk.parliament.data/Member/4778/Committee/567",
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/25925",
@@ -164862,7 +164945,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/25960",
       "organization_id": "domestic-abuse-act-2021-committee",
-      "start_date": "2026-01-27"
+      "start_date": "2026-01-27",
+      "end_date": "2026-07-21"
     },
     {
       "id": "uk.parliament.data/Member/4899/Committee/148",
@@ -169483,6 +169567,13 @@
       "start_date": "2024-10-28"
     },
     {
+      "id": "uk.parliament.data/Member/5072/Committee/153",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/26347",
+      "organization_id": "transport-committee",
+      "start_date": "2026-11-30"
+    },
+    {
       "id": "uk.parliament.data/Member/5072/Committee/742",
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26347",
@@ -170467,7 +170558,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26373",
       "organization_id": "public-administration-and-constitutional-affairs-committee",
-      "start_date": "2024-10-28"
+      "start_date": "2024-10-28",
+      "end_date": "2026-11-30"
     },
     {
       "id": "uk.parliament.data/Member/5144/Committee/328",
@@ -171340,7 +171432,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26398",
       "organization_id": "national-security-strategy-joint-committee",
-      "start_date": "2024-11-13"
+      "start_date": "2024-11-13",
+      "end_date": "2026-12-14"
     },
     {
       "id": "uk.parliament.data/Member/5219/Committee/24",
@@ -172902,6 +172995,14 @@
       "start_date": "2026-07-20"
     },
     {
+      "id": "uk.parliament.data/Member/5148/GovernmentPost/1327",
+      "source": "datadotparl/governmentpost",
+      "role": "Minister for the Office for the Prime Minister and Cabinet",
+      "person_id": "uk.org.publicwhip/person/26446",
+      "organization_id": "house-of-commons",
+      "start_date": "2026-12-17"
+    },
+    {
       "id": "uk.parliament.data/Member/5195/Committee/17",
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26447",
@@ -173475,7 +173576,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26466",
       "organization_id": "education-committee",
-      "start_date": "2025-12-01"
+      "start_date": "2025-12-01",
+      "end_date": "2026-11-30"
     },
     {
       "id": "uk.parliament.data/Member/5297/Committee/328",
@@ -174056,6 +174158,13 @@
       "person_id": "uk.org.publicwhip/person/26486",
       "organization_id": "house-of-commons",
       "start_date": "2025-09-07"
+    },
+    {
+      "id": "uk.parliament.data/Member/5074/Committee/327",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/26487",
+      "organization_id": "public-administration-and-constitutional-affairs-committee",
+      "start_date": "2026-11-30"
     },
     {
       "id": "uk.parliament.data/Member/5074/Committee/826",
@@ -177791,7 +177900,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26588",
       "organization_id": "transport-committee",
-      "start_date": "2024-10-21"
+      "start_date": "2024-10-21",
+      "end_date": "2026-11-30"
     },
     {
       "id": "uk.parliament.data/Member/5285/Committee/742",
@@ -177986,6 +178096,13 @@
       "person_id": "uk.org.publicwhip/person/26592",
       "organization_id": "national-policy-statement-for-data-centres-committee",
       "start_date": "2026-11-11"
+    },
+    {
+      "id": "uk.parliament.data/Member/5288/Committee/111",
+      "source": "datadotparl/committee",
+      "person_id": "uk.org.publicwhip/person/26593",
+      "organization_id": "national-security-strategy-joint-committee",
+      "start_date": "2026-12-14"
     },
     {
       "id": "uk.parliament.data/Member/5288/Committee/120",
@@ -179075,7 +179192,8 @@
       "role": "Opposition Whip (Commons)",
       "person_id": "uk.org.publicwhip/person/26628",
       "organization_id": "house-of-commons",
-      "start_date": "2026-08-31"
+      "start_date": "2026-08-31",
+      "end_date": "2026-11-27"
     },
     {
       "id": "uk.parliament.data/Member/5347/OppositionPost/1711",
@@ -179233,7 +179351,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26634",
       "organization_id": "business-innovation-science-and-trade-committee",
-      "start_date": "2024-10-21"
+      "start_date": "2024-10-21",
+      "end_date": "2026-11-30"
     },
     {
       "id": "uk.parliament.data/Member/5358/Committee/783",
@@ -179938,7 +180057,8 @@
       "source": "datadotparl/committee",
       "person_id": "uk.org.publicwhip/person/26707",
       "organization_id": "domestic-abuse-act-2021-committee",
-      "start_date": "2026-06-01"
+      "start_date": "2026-06-01",
+      "end_date": "2026-07-23"
     },
     {
       "id": "uk.parliament.data/Member/5425/GovernmentPost/23",
