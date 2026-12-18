@@ -9,6 +9,7 @@ from os.path import join
 
 from miscfuncs import toppath
 from new_hansard import ParseDay
+from contextexception import ContextException
 
 today = datetime.date.today()
 yesterday = today - datetime.timedelta(2)  # Not actually yesterday
@@ -21,6 +22,7 @@ parser.add_argument(
     "--to", dest="date_to", default=today.isoformat(), metavar="YYYY-MM-DD"
 )
 parser.add_argument("-v", "--verbose", action="count", default=0)
+parser.add_argument("-p", "--patchtool", action="store_true")
 ARGS = parser.parse_args()
 
 index_filename = join(toppath, "seen_hansard_xml.txt")
@@ -77,19 +79,29 @@ def handle_file(filename, debate_type):
     parser.reset()
     if ARGS.verbose:
         print("looking at {0}".format(filename))
-    ret = parser.handle_file(join(zip_directory, filename), debate_type, ARGS.verbose)
+
+    ret = "failed"
+    try:
+        ret = parser.handle_file(
+            join(zip_directory, filename), debate_type, ARGS.verbose, ARGS.patchtool
+        )
+    except ContextException as ce:
+        print(ce)
 
     if ret == "failed":
         print("ERROR parsing {0} {1}".format(filename, debate_type))
     elif ret == "not-present":
         if ARGS.verbose:
             print("Nothing to parse in {0} {1}".format(filename, debate_type))
+        entries.append(file_key)
     elif ret == "same":
         prev_file = parser.prev_file.replace(toppath, "")
         print("parsed {0}, no changes from {1}".format(filename, prev_file))
+        entries.append(file_key)
     elif ret in ("change", "new"):
         output_file = parser.output_file.replace(toppath, "")
         print("parsed {0} to {1}".format(filename, output_file))
+        entries.append(file_key)
     else:
         output_file = parser.output_file.replace(toppath, "")
         print(
@@ -97,7 +109,6 @@ def handle_file(filename, debate_type):
                 filename, debate_type, output_file, ret
             )
         )
-    entries.append(file_key)
 
     return True
 

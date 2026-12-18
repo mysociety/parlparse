@@ -7,7 +7,7 @@ import io
 import os
 import re
 import sys
-import tempfile
+from tempfile import NamedTemporaryFile, mktemp
 import xml.sax
 
 import miscfuncs
@@ -21,6 +21,8 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "lords"))
 from contextexception import ContextException
 from gidmatching import DoFactorDiff, PrepareXMLForDiff
 from miscfuncs import pwxmldirs
+from patchtool import GenPatchFileNames, RunPatchTool
+from runfilters import ApplyPatches
 from pullgluepages import GetFileDayVersions, MakeDayMap
 from resolvemembernames import MemberList
 from resolvenames import LordsList
@@ -1721,6 +1723,22 @@ class ParseDay(object):
         self.output_file = None
         self.parser = None
 
+    def setup(self, debate_type, verbose, xml_file):
+        self.set_parser_for_type(debate_type)
+        self.parser.verbose = verbose
+        date = self.parser.get_date(xml_file)
+        if date is False:
+            return "not-present"
+
+        if debate_type == "standing":
+            prev_file, output_file = self.get_output_pbc_filename(date, xml_file)
+        else:
+            prev_file, output_file = self.get_output_filename(date, debate_type)
+
+        self.parser.rev = self.rev
+        self.prev_file = prev_file
+        self.output_file = output_file
+
     def get_output_pbc_filename(self, date, xml_file):
         shortnamemap = {}
         pwstandingpages = os.path.join(pwxmldirs, "standing")
@@ -1822,9 +1840,7 @@ class ParseDay(object):
     def remove_para_newlines(self, string):
         return re.sub(
             "(?s)(<p[^>]*>)(.*?)(<\/p>)",
-            lambda m: (
-                "".join((m.group(1), re.sub("\n", " ", m.group(2)), m.group(3)))
-            ),
+            lambda m: "".join((m.group(1), re.sub("\n", " ", m.group(2)), m.group(3))),
             string,
         )
 
@@ -1859,10 +1875,14 @@ class ParseDay(object):
         )
 
         # spit out the rewritten previous version with redirects
-        tempfilenameoldxml = tempfile.mktemp(
-            ".xml", "pw-filtertempold-", miscfuncs.tmppath
+        foout = NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            suffix=".xml",
+            prefix="pw-filtertempold-",
+            dir=miscfuncs.tmppath,
+            delete=False,
         )
-        foout = io.open(tempfilenameoldxml, mode="w", encoding="utf-8")
         if self.parser.is_pre_new_parser:
             WriteXMLHeader(foout)
         foout.write('<publicwhip scrapeversion="%s" latest="no">\n' % self.prev_file)
@@ -1872,60 +1892,89 @@ class ParseDay(object):
         assert os.path.isfile(self.prev_file)
         os.remove(self.prev_file)
         os.rename(newfile, self.output_file)
-        os.rename(tempfilenameoldxml, self.prev_file)
+        os.rename(foout.name, self.prev_file)
 
     def output(self, stream):
         stream.write(etree.tounicode(self.parser.root, pretty_print=True))
 
-    def handle_file(self, filename, debate_type, verbose):
+    def handle_file(self, filename, debate_type, verbose, patchtool):
         if debate_type not in self.valid_types:
             sys.stderr.write("{0} not a valid type".format(debate_type))
             sys.exit()
 
+        # Bit annoying as we read the date from the file, but the patch file
+        # uses the date to name itself, so we'll have to open the file twice,
+        # but still seems easier than basing the patch on the zip filenames...
+
         xml_file = io.open(filename, encoding="utf-8")
-        self.set_parser_for_type(debate_type)
-        self.parser.verbose = verbose
-        date = self.parser.get_date(xml_file)
-        if date is False:
-            return "not-present"
+        if ret := self.setup(debate_type, verbose, xml_file):
+            return ret
 
-        if debate_type == "standing":
-            prev_file, output_file = self.get_output_pbc_filename(date, xml_file)
-        else:
-            prev_file, output_file = self.get_output_filename(date, debate_type)
-        self.parser.rev = self.rev
-
-        self.prev_file = prev_file
-        self.output_file = output_file
-
-        tempfilename = tempfile.mktemp(".xml", "pw-filtertemp-", miscfuncs.tmppath)
-
-        parse_ok = self.parse_day(xml_file, debate_type)
+        patchfile_old = None
+        if self.prev_file:
+            patchfile_old, _, _ = GenPatchFileNames(debate_type, self.prev_file)
+        patchfile_new, _, _ = GenPatchFileNames(debate_type, self.output_file)
+        parse_ok = False
+        while True:
+            try:
+                patchtempfilename = mktemp(
+                    prefix="pw-applypatchtemp-", dir=miscfuncs.tmppath
+                )
+                if os.path.isfile(patchfile_new) and ApplyPatches(
+                    filename, patchtempfilename, patchfile_new
+                ):
+                    # An existing patch file for the new version
+                    xml_file = io.open(patchtempfilename, encoding="utf-8")
+                    self.reset()
+                    self.setup(debate_type, verbose, xml_file)
+                elif (
+                    patchfile_old
+                    and os.path.isfile(patchfile_old)
+                    and ApplyPatches(filename, patchtempfilename, patchfile_old)
+                ):
+                    # Try the previous patch file
+                    xml_file = io.open(patchtempfilename, encoding="utf-8")
+                    self.reset()
+                    self.setup(debate_type, verbose, xml_file)
+                parse_ok = self.parse_day(xml_file, debate_type)
+                break
+            except ContextException as ce:
+                print(ce)
+                if patchtool:
+                    RunPatchTool(debate_type, filename, ce, self.output_file)
+                    continue
+                break
 
         if parse_ok:
-            out = io.open(tempfilename, mode="w", encoding="utf-8")
+            out = NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                suffix=".xml",
+                prefix="pw-filtertemp-",
+                dir=miscfuncs.tmppath,
+                delete=False,
+            )
             self.output(out)
             out.close()
         else:
             sys.stderr.write("Failed to parse {0}\n".format(filename))
-            os.remove(tempfilename)
             return "failed"
 
         # FIME: should be using more temp files here
         # if we have a previous version check if it's different from
         # the new one
         if self.prev_file is not None:
-            diffs = self.compare_xml_files(self.prev_file, tempfilename)
+            diffs = self.compare_xml_files(self.prev_file, out.name)
             # if they are the same then delete the old one
             if diffs == "SAME":
-                os.remove(tempfilename)
+                os.remove(out.name)
                 return "same"
             # otherwise do the diff and redirect dance
             else:
-                self.rewrite_previous_version(tempfilename)
+                self.rewrite_previous_version(out.name)
                 return "change"
         else:
-            os.rename(tempfilename, self.output_file)
+            os.rename(out.name, self.output_file)
             return "new"
 
     def set_parser_for_type(self, debate_type):
