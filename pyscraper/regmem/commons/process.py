@@ -406,15 +406,15 @@ class RegisterManager:
             person = popolo.persons.from_identifier(
                 f"{api_member.id}", scheme=IdentifierScheme.MNIS
             )
-            member_name = person.names_on_date(self.register_date)
-            if not member_name:
-                raise ValueError(f"Could not find name for {person.id}")
-            else:
-                member_name = member_name[0]
+            member_name = person.get_main_name(self.register_date)
+            if member_name is None:
+                raise ValueError(
+                    f"Could not find main name for {person.id} on {self.register_date}"
+                )
 
             person_entry = RegmemPerson(
                 person_id=person.id,
-                person_name=member_name,
+                person_name=member_name.nice_name(),
                 language="en",
                 chamber=Chamber.COMMONS,
                 published_date=date,
