@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, timedelta
+from pathlib import Path
 from unittest.mock import Mock
 from xml.etree import ElementTree
 
@@ -8,8 +9,9 @@ import httpx
 import pytest
 from mysoc_validator.models.transcripts import Transcript
 
-from pyscraper.london_mayors_questions import membership, scraper, transcript
-from pyscraper.london_mayors_questions.models import Answer, QuestionPage
+from pyscraper import scraper_http
+from pyscraper.london_mayors_questions import membership, pipeline, scraper, transcript
+from pyscraper.london_mayors_questions.models import Answer, QuestionEntry, QuestionPage
 
 DAY = date(2023, 3, 24)
 PAGE = """
@@ -97,6 +99,50 @@ def test_dialogue(question: QuestionPage) -> None:
     assert turns[2].find(".//td").get("colspan") == "2"
 
 
+def test_pending_checks(
+    question: QuestionPage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    holding = question.model_copy(update={"answers": question.answers[:1]})
+    fetch = Mock(side_effect=[holding, holding, question, holding])
+    monkeypatch.setattr(pipeline, "fetch_question", fetch)
+    cache = {"transport": QuestionEntry(checks=12)}
+    for offset in [0, 0, 1, 2, 7, 8, 9]:
+        pipeline.update_cache(cache, Mock(), set(), DAY + timedelta(days=offset))
+    assert fetch.call_count == 3
+    assert cache["transport"].needs_export
+    assert pipeline.update_cache(
+        cache, Mock(), set(cache), DAY, force_refresh=True
+    ) == ["transport"]
+    assert cache["transport"].question == question
+
+
+def test_daily_export(
+    question: QuestionPage, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cache = {"transport": QuestionEntry(question=question, needs_export=True)}
+    assert pipeline.export(cache, tmp_path) == 1
+    other = question.model_copy(
+        update={"reference": "2023/0124", "url": "https://www.london.gov.uk/cycling"}
+    )
+    cache["cycling"] = QuestionEntry(question=other, needs_export=True)
+    with monkeypatch.context() as patch:
+        patch.setattr(pipeline, "write_transcript", Mock(side_effect=OSError))
+        with pytest.raises(OSError):
+            pipeline.export(cache, tmp_path)
+    assert cache["cycling"].needs_export
+    assert pipeline.export(cache, tmp_path) == 1
+    root = ElementTree.parse(tmp_path / "lmqs2023-03-24.xml").getroot()
+    assert [item.tag for item in root] == [
+        "minor-heading",
+        "ques",
+        "reply",
+        "reply",
+    ] * 2
+    assert len({item.attrib["id"] for item in root}) == 8
+    monkeypatch.setattr(pipeline, "build_transcript", Mock(side_effect=AssertionError))
+    assert pipeline.export(cache, tmp_path) == 0
+
+
 def test_names(caplog: pytest.LogCaptureFixture) -> None:
     assert membership.clean_name("Dr Sian Berry AM (Chair)") == "Siân Berry"
     assert membership.office_label("Transport office") == "Transport office"
@@ -115,6 +161,16 @@ def test_empty_turn_and_attachment() -> None:
     assert page.answer_dates == {DAY, DAY + timedelta(days=1)}
     xml = transcript.build_transcript(DAY + timedelta(days=1), [page]).model_dump_xml()
     assert 'href="https://www.london.gov.uk/report.pdf"' in xml
+
+
+def test_stop_on_consecutive_failures(monkeypatch: pytest.MonkeyPatch) -> None:
+    cache = {str(i): QuestionEntry() for i in range(5)}
+    fetch = Mock(side_effect=ValueError("Missing date"))
+    monkeypatch.setattr(pipeline, "fetch_question", fetch)
+    with pytest.raises(scraper_http.ScrapePaused):
+        pipeline.update_cache(cache, Mock(), set(cache), DAY)
+    assert fetch.call_count == 3
+    assert all(entry.checks == 0 for entry in cache.values())
 
 
 def test_historical_and_ambiguous_names(monkeypatch: pytest.MonkeyPatch) -> None:
