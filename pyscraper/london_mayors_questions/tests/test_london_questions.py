@@ -2,12 +2,14 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from unittest.mock import Mock
+from xml.etree import ElementTree
 
 import httpx
 import pytest
+from mysoc_validator.models.transcripts import Transcript
 
-from pyscraper.london_mayors_questions import membership, scraper
-from pyscraper.london_mayors_questions.models import QuestionPage
+from pyscraper.london_mayors_questions import membership, scraper, transcript
+from pyscraper.london_mayors_questions.models import Answer, QuestionPage
 
 DAY = date(2023, 3, 24)
 PAGE = """
@@ -33,6 +35,11 @@ PAGE = """
 
 def link(slug: str) -> str:
     return f'<a href="{scraper.SEARCH_PATH}/{slug}">Question</a>'
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(transcript, "resolve_person_id", lambda name, day: "unknown")
 
 
 @pytest.fixture
@@ -69,6 +76,27 @@ def test_failed_or_repeated_search() -> None:
             list(scraper.discover(client, DAY, DAY))
 
 
+def test_dialogue(question: QuestionPage) -> None:
+    html = """<p>Our advice: ask <b>The Mayor</b> about it.</p>
+    <p><strong>Joe AM:</strong> When? <b>Sarah AM</b>: Now.</p>
+    <p>More <em>detail</em>.</p><ul><li><a href="/file">File</a></li></ul>
+    <table><tr><td colspan="2">10</td></tr></table><p><strong>Joe AM:</strong></p>"""
+    question.answers = [Answer(answered=DAY, html=html, holding=False)] * 2
+    xml = transcript.build_transcript(DAY, [question]).model_dump_xml()
+    Transcript.model_validate_xml(xml)
+    turns = ElementTree.fromstring(xml).findall("reply")
+    assert [turn.get("speakername") for turn in turns] == [
+        "Mayor of London",
+        "Joe AM",
+        "Sarah AM",
+    ]
+    assert turns[1].findtext("p") == "When?"
+    assert turns[2].findtext("p") == "Now."
+    assert [item.tag for item in turns[2]] == ["p", "p", "ul", "table"]
+    assert turns[2].find(".//a").get("href") == "https://www.london.gov.uk/file"
+    assert turns[2].find(".//td").get("colspan") == "2"
+
+
 def test_names(caplog: pytest.LogCaptureFixture) -> None:
     assert membership.clean_name("Dr Sian Berry AM (Chair)") == "Siân Berry"
     assert membership.office_label("Transport office") == "Transport office"
@@ -85,6 +113,8 @@ def test_empty_turn_and_attachment() -> None:
         page = scraper.fetch_question(client, "attachment")
     assert len(page.answers) == 3
     assert page.answer_dates == {DAY, DAY + timedelta(days=1)}
+    xml = transcript.build_transcript(DAY + timedelta(days=1), [page]).model_dump_xml()
+    assert 'href="https://www.london.gov.uk/report.pdf"' in xml
 
 
 def test_historical_and_ambiguous_names(monkeypatch: pytest.MonkeyPatch) -> None:
