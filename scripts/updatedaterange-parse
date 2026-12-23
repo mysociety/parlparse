@@ -22,6 +22,9 @@ wrans-2014/parse.py --house commons --type statements --out ~/parldata/scrapedxm
 wrans-2014/parse.py --house lords --type answers --out ~/parldata/scrapedxml/lordswrans/ --members ~/parlparse/members/people.json
 wrans-2014/parse.py --house lords --type statements --out ~/parldata/scrapedxml/lordswms/ --members ~/parlparse/members/people.json
 
+# Northern Ireland Assembly written answers
+poetry run python -m pyscraper.ni_wrans convert-date-range --start-date "$FROMDATE" --end-date "$TODATE" --force-refresh
+
 # Senedd
 pyscraper/wa/parse.py ~/parldata/cmpages/senedd ~/parldata/scrapedxml/senedd
 
