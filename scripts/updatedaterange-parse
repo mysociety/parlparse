@@ -29,10 +29,5 @@ pyscraper/wa/parse.py ~/parldata/cmpages/senedd ~/parldata/scrapedxml/senedd
 cd ~/parlparse/
 poetry run python -m pyscraper.sp_2024 debates --parse --convert --start-date $FROMDATE --end-date $TODATE
 
-# London Assembly questions
-#cd ~/parlparse/london-mayors-questions
-#./questions.py --out ~/parldata/scrapedxml/london-mayors-questions meetings
-#./questions.py --out ~/parldata/scrapedxml/london-mayors-questions questions --members ~/parlparse/members/people.json
-
 # Return error code
 exit $RET
