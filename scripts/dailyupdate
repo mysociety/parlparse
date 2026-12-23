@@ -19,3 +19,6 @@ poetry run python -m pyscraper.edms update --quiet
 
 # Update legacy UK Parliament minigroup files
 poetry run python -m pyscraper.committees uk-committees --quiet
+
+# Update the combined UK and Scottish bills lookup
+poetry run python -m pyscraper.bills update --quiet
