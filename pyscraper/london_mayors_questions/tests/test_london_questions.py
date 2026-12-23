@@ -7,9 +7,11 @@ from xml.etree import ElementTree
 
 import httpx
 import pytest
-from mysoc_validator.models.transcripts import Transcript
+from mysoc_validator.models.transcripts import Question, Reply, Transcript
+from typer.testing import CliRunner
 
 from pyscraper import scraper_http
+from pyscraper.london_mayors_questions import __main__ as cli
 from pyscraper.london_mayors_questions import membership, pipeline, scraper, transcript
 from pyscraper.london_mayors_questions.models import Answer, QuestionEntry, QuestionPage
 
@@ -40,7 +42,8 @@ def link(slug: str) -> str:
 
 
 @pytest.fixture(autouse=True)
-def offline(monkeypatch: pytest.MonkeyPatch) -> None:
+def offline(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, "CACHE_PATH", tmp_path / "questions.sqlite")
     monkeypatch.setattr(transcript, "resolve_person_id", lambda name, day: "unknown")
 
 
@@ -50,6 +53,81 @@ def question() -> QuestionPage:
         transport=httpx.MockTransport(lambda request: httpx.Response(200, text=PAGE))
     ) as client:
         return scraper.fetch_question(client, "transport")
+
+
+def test_commands(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    searches = []
+    downloads = []
+    waits = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        if request.url.path == scraper.SEARCH_PATH:
+            params = request.url.params
+            searches.append((params["date_from"], params["date_to"]))
+            return httpx.Response(200, text=link("transport") * 2)
+        downloads.append(request.url.path)
+        return httpx.Response(200, text=PAGE)
+
+    client = httpx.Client
+    monkeypatch.setattr(
+        cli.httpx,
+        "Client",
+        lambda **kwargs: client(transport=httpx.MockTransport(respond), **kwargs),
+    )
+    monkeypatch.setattr(scraper_http.time, "sleep", waits.append)
+    runner = CliRunner()
+    output = ["--outdir", str(tmp_path)]
+    result = runner.invoke(
+        cli.app,
+        [
+            "convert-date-range",
+            "--start-date",
+            "2023-03-23",
+            "--end-date",
+            "2023-03-31",
+            *output,
+        ],
+    )
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert searches == [("23-03-2023", "29-03-2023"), ("30-03-2023", "31-03-2023")]
+    assert 5 <= waits[0] <= 5.25 and 1 <= waits[1] <= 1.25
+    assert runner.invoke(cli.app, ["update", *output]).exit_code == 0
+    assert len(downloads) == 1
+    assert (
+        "0 unanswered questions out of 1 downloaded"
+        in runner.invoke(cli.app, ["unanswered-count"]).output
+    )
+    path = tmp_path / "lmqs2023-03-24.xml"
+    assert list(tmp_path.glob("*.xml")) == [path]
+    document = Transcript.from_xml_path(path)
+    assert isinstance(document.items[1], Question)
+    assert str(document.items[1]) == "When?"
+    assert isinstance(document.items[2], Reply)
+    assert str(document.items[2]) == "It costs £20 & VAT."
+    assert str(document.items[3]) == "Updated."
+    mtime = path.stat().st_mtime_ns
+    assert (
+        runner.invoke(
+            cli.app,
+            ["rebuild", *output, "--start-date", str(DAY), "--end-date", str(DAY)],
+        ).exit_code
+        == 0
+    )
+    assert path.stat().st_mtime_ns == mtime
+    assert len(searches) == 3 and len(downloads) == 1
+    assert (
+        runner.invoke(
+            cli.app,
+            [
+                "convert-date-range",
+                "--start-date",
+                "2023-03-31",
+                "--end-date",
+                "2023-03-23",
+            ],
+        ).exit_code
+        == 2
+    )
 
 
 def test_discovery() -> None:
