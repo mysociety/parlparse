@@ -24,7 +24,7 @@ from .download import WrittenAnswer
 
 logger = logging.getLogger(__name__)
 FORMAT_HINT = re.compile(
-    r"\t|https?://|\b(?:tables?|attached|attachments?|hyperlinks?)\b", re.I
+    r"[\t\v]|https?://|\b(?:tables?|attached|attachments?|hyperlinks?)\b", re.I
 )
 ANSWER_BODY = re.compile(
     r"(?:Revised )?Answer:\s*<br\s*/?>\s*<html\b[^>]*>\s*<head\b.*?<body\b[^>]*>(.*?)</body>",
@@ -68,7 +68,15 @@ def tabler_id(row: WrittenAnswer) -> str:
     return "unknown"
 
 
+def xml_text(text: str) -> str:
+    """
+    Word line breaks include vertical tabs, which XML 1.0 forbids.
+    """
+    return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", text)
+
+
 def plain_content(text: str) -> MixedContentHolder:
+    text = xml_text(text)
     return MixedContentHolder(text=text, raw=escape(text))
 
 
@@ -96,7 +104,7 @@ def formatted_items(html: str, url: str) -> list[SpeechItem]:
     """
     Preserve AIMS paragraphs and table cells without carrying Word styles into XML.
     """
-    soup = BeautifulSoup(html, "lxml")
+    soup = BeautifulSoup(xml_text(html), "lxml")
     body = soup.body
     if not body:
         raise ValueError(f"Empty answer at {url}")
