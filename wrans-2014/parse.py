@@ -74,7 +74,10 @@ def main():
         # Make sure we have all grouped questions (some might actually not have
         # been returned due to being on another day)
         for uin, qn in writtens.by_id.items():
-            qn.groupedQuestions = list(map(writtens.get_by_uin, qn.groupedQuestions))
+            writtens.current = uin
+            qn.groupedQuestions = list(
+                filter(None, map(writtens.get_by_uin, qn.groupedQuestions))
+            )
     else:
         writtens = Statements()
         params["madeWhenFrom"] = ARGS.date
@@ -282,15 +285,24 @@ class Statements(WrittenThings):
 class Questions(WrittenThings):
     gid_type = "wrans"
     model = Question
+    current = None
 
     def get_by_uin(self, uin):
         if uin in self.by_id:
             return self.by_id[uin]
 
-        qn = requests.get(API_INDEX, params={"expandMember": "true", "uin": uin}).json()
-        qn = qn["results"][0]["value"]
-        self.add_item(qn)
-        return qn
+        # Fetching actually causes the script to die because it's modifying
+        # by_id while it's looping over it. Which is how we were alerted to
+        # this - so I don't think it was ever needed recently? But presumably
+        # was at the time it was written, in python2
+        print(
+            f"Looking at {self.current} group, {uin} not present, assuming bad data and NOT fetching"
+        )
+        return None
+        # qn = requests.get(API_INDEX, params={"expandMember": "true", "uin": uin}).json()
+        # qn = qn["results"][0]["value"]
+        # self.add_item(qn)
+        # return qn
 
 
 if __name__ == "__main__":

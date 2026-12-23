@@ -19,57 +19,31 @@ toppath = miscfuncs.toppath
 
 
 # File names of patch files
-# this is horid since it shadows stuff that's done distributively in the scrapers
-def GenPatchFileNames(typ, sdate):
-    qfolder = toppath
-    qfolder = os.path.join(qfolder, "cmpages")
-
-    # transform the typ into the file stub
-    if typ == "wrans":
-        stub = "answers"
-    elif typ == "lords" or typ == "lordspages":
+def GenPatchFileNames(typ, fin, filename=None):
+    # transform the typ in case
+    if typ == "lords":
         typ = "lordspages"
-        stub = "daylord"
-    elif typ == "westminhall":
-        stub = "westminster"
-    elif typ == "wms":
-        stub = "ministerial"
-    elif typ == "standing":
-        stub = "standing"
-    elif typ[0:9] == "chgpages/":
-        stub = re.sub("chgpages/", "", typ)
-    else:
-        stub = typ
 
-    extension = "json" if typ == "ni" else "html"
-
-    folder = os.path.join(qfolder, typ)
-
-    # lords case where we use the new top level patch directory
-    pdire = os.path.join(toppath, "patches")
-    # all patches will be moved to where they belong
-    # if typ != "lordspages":
-    # pdire = "patches"  # as local directory
-    pdire = os.path.join(pdire, typ)
+    pdire = os.path.join(toppath, "patches", typ)
     if not os.path.isdir(pdire):
         os.mkdir(pdire)
 
-    patchfile = os.path.join(pdire, "%s%s.%s.patch" % (stub, sdate, extension))
-    orgfile = os.path.join(folder, "%s%s.%s" % (stub, sdate, extension))
-    tmpfile = tempfile.mktemp(
-        ".%s" % extension, "patchtmp-%s%s-" % (stub, sdate), miscfuncs.tmppath
-    )
-    tmppatchfile = os.path.join(pdire, "%s%s.%s.patch.new" % (stub, sdate, extension))
+    fin = os.path.basename(fin)
+    patchfile = os.path.join(pdire, "%s.patch" % fin)
+    tmpfile = tempfile.mktemp(prefix="patchtmp-%s-" % fin, dir=miscfuncs.tmppath)
+    tmppatchfile = os.path.join(pdire, "%s.patch.new" % fin)
 
-    return patchfile, orgfile, tmpfile, tmppatchfile
+    return patchfile, tmpfile, tmppatchfile
 
 
 # Launches editor on copy of file, and makes patch file of changes the user
 # makes interactively
-def RunPatchToolW(typ, sdate, stamp, frag):
-    (patchfile, orgfile, tmpfile, tmppatchfile) = GenPatchFileNames(typ, sdate)
+def RunPatchToolW(typ, fin, stamp, frag, fpatch=None):
+    if fpatch is None:
+        fpatch = fin
+    (patchfile, tmpfile, tmppatchfile) = GenPatchFileNames(typ, fpatch)
 
-    shutil.copyfile(orgfile, tmpfile)
+    shutil.copyfile(fin, tmpfile)
     if os.path.isfile(patchfile):
         print("Patching ", patchfile)
         status = os.system('patch --quiet "%s" < "%s"' % (tmpfile, patchfile))
@@ -80,7 +54,11 @@ def RunPatchToolW(typ, sdate, stamp, frag):
     rforlines = finforlines.read()
     finforlines.close()
 
-    if stamp:
+    if type(stamp) is str:
+        ganamef = re.search(("(?i)%s" % stamp), rforlines)
+        if ganamef:
+            gp = ganamef.start()
+    elif stamp:
         aname = stamp.GetAName()
         ganamef = re.search(
             ('(?i)<a name\s*=\s*"%s">([\s\S]*?)<a name' % aname), rforlines
@@ -119,7 +97,7 @@ def RunPatchToolW(typ, sdate, stamp, frag):
     # now create the diff file
     if os.path.isfile(tmppatchfile):
         os.remove(tmppatchfile)
-    ern = os.system('diff -u "%s" "%s" > "%s"' % (orgfile, tmpfile, tmppatchfile))
+    ern = os.system('diff -u "%s" "%s" > "%s"' % (fin, tmpfile, tmppatchfile))
     if ern == 2:
         print("Error running diff")
         sys.exit(1)
@@ -131,15 +109,13 @@ def RunPatchToolW(typ, sdate, stamp, frag):
         print("Making patchfile ", patchfile)
 
 
-def RunPatchTool(typ, sdatext, ce):
+def RunPatchTool(typ, fin, ce, fpatch=None):
     if not ce.stamp:
         print("No stamp available, so won't move your cursor to right place")
-    else:
-        assert ce.stamp.sdate[:10] == sdatext[:10]  # omitting the letter extension
 
     print("\nHit RETURN to launch your editor to make patches ")
     sys.stdin.readline()
-    RunPatchToolW(typ, sdatext, ce.stamp, ce.fragment)
+    RunPatchToolW(typ, fin, ce.stamp, ce.fragment, fpatch)
     memberList.reloadJSON()
 
 

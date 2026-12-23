@@ -204,7 +204,7 @@ def RunFiltersDir(FILTERfunction, dname, options, forcereparse):
                     if options.patchtool:
                         # deliberately don't set options.anyerrors (as they are to fix it!)
                         print("runfilters.py", ce)
-                        RunPatchTool(dname, (sdate + sdatever), ce)
+                        RunPatchTool(dname, jfin, ce)
                         # find file again, in case new
                         patchfile = findpatchfile(fin, newpwpatchesdir, pwpatchesdir)
                         continue  # emphasise that this is the repeat condition
