@@ -44,8 +44,8 @@ memberdata_path = get_higher_path("members")
 
 
 @lru_cache
-def get_popolo() -> Popolo:
-    return Popolo.from_path(memberdata_path / "people.json")
+def get_popolo(members_file: Path = memberdata_path / "people.json") -> Popolo:
+    return Popolo.from_path(members_file)
 
 
 class RegmemIndexEntry(BaseModel):
